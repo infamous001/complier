@@ -59,7 +59,7 @@ class BinaryOp:
     def __repr__ (self):
         return f"BinaryOp({self.left},{self.op},{self.right})"
     def __eq__(self, other):
-        return isinstance(other,BinaryOp) and self.left == other.right and self.op == other.op and self.right == other.right
+        return isinstance(other,BinaryOp) and self.left == other.left and self.op == other.op and self.right == other.right
 
 class Assign:
     __match_args__ = ("var","value")
