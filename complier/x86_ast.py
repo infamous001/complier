@@ -86,3 +86,18 @@ class X86Program:
         return f"X86Program({self.prog})"
     def __eq__(self, other):
         return isinstance(other, X86Program) and self.prog == other.prog
+
+"""
+Represents a variable operand introduced during the instruction selection
+phase. This is not part of the original x86-64 instruction set and serves
+as an intermediate representation until the further phase maps variables
+to their corresponding register or stack locations.
+"""
+class Variable:
+    __match_args__ = ("var",)
+    def __init__(self, var):
+        self.var = var
+    def __repr__(self):
+        return f"Variable({self.var})"
+    def __eq__(self, other):
+        return isinstance(other, Variable) and self.var == other.var
