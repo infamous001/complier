@@ -22,6 +22,8 @@ class Immediate:
         return f"Immediate({self.int})"
     def __eq__(self, other):
         return isinstance(other, Immediate) and self.int == other.int
+    def __str__(self):
+        return f"${self.int}"
     
 class Reg:
     __match_args__ = ("reg",)
@@ -31,6 +33,8 @@ class Reg:
         return f"Reg({self.reg})"
     def __eq__(self, other):
         return isinstance(other, Reg) and self.reg == other.reg
+    def __str__(self):
+        return f"%{self.reg}"
 
 class Deref:
     __match_args__ = ("reg", "int")
@@ -41,6 +45,8 @@ class Deref:
         return f"Deref({self.reg},{self.int})"
     def __eq__(self, other):
         return isinstance(other, Deref) and self.reg == other.reg and self.int == other.int
+    def __str__(self):
+        return f"{self.int}({self.reg})"
 
 class Instr:
     __match_args__ = ("label", "args")
@@ -51,6 +57,8 @@ class Instr:
         return f"Instr({self.label},{self.args})"
     def __eq__(self, other):
         return isinstance(other, Instr) and self.label == other.label and self.args == other.args
+    def __str__(self):
+        return f"{self.label} {', '.join(map(str, self.args))}"
 
 class Callq:
     __match_args__ = ("label", "int")
@@ -61,6 +69,8 @@ class Callq:
         return f"Callq({self.label},{self.int})"
     def __eq__(self, other):
         return isinstance(other, Callq) and self.label == other.label and self.int == other.int
+    def __str__(self):
+        return f"callq {self.label}"
 
 class Retq:
     __match_args__ = ()
@@ -68,6 +78,8 @@ class Retq:
         return "Retq()"
     def __eq__(self, other):
         return isinstance(other, Retq)
+    def __str__(self):
+        return "retq"
 
 class Jump:
     __match_args__ = ("label",)
@@ -77,6 +89,8 @@ class Jump:
         return f"Jump({self.label})"
     def __eq__(self, other):
         return isinstance(other, Jump) and self.label == other.label
+    def __str__ (self):
+        return f"jmp {self.label}"
 
 class X86Program:
     __match_args__ = ("prog",)
@@ -86,6 +100,8 @@ class X86Program:
         return f"X86Program({self.prog})"
     def __eq__(self, other):
         return isinstance(other, X86Program) and self.prog == other.prog
+    def __str__(self):
+        return "\n".join(map(str, self.prog))
 
 """
 Represents a variable operand introduced during the instruction selection
